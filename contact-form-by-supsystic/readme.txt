@@ -2,9 +2,9 @@
 Contributors: supsysticcom
 Tags: contact form, contact form builder, form builder, custom form, form statistics
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.13.1
+Stable tag: 1.13.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,6 +175,14 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 == Changelog ==
 
 = 2026 =
+
+= 1.13.3 — December 9, 2026 =
+
+* Fixed: HTML saved in the form editor (links, pictures, classes in messages and emails) keeps its attributes on WordPress 7.2.
+
+= 1.13.2 — December 2, 2026 =
+
+* Updated: CES Pro prices and licences on the Overview.
 
 = 1.13.1 — November 25, 2026 =
 

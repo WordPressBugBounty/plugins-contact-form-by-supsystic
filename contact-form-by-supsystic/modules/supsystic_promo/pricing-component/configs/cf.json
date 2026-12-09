@@ -1,0 +1,52 @@
+{
+  "plugin": "cf",
+  "product": "CES PRO",
+  "current": "cf",
+  "coupon": "",
+  "currency": "$",
+  "defaultTier": 1,
+  "bundle": true,
+  "tiers": {
+    "1": {
+      "year": {
+        "price": 59,
+        "pid": 30155,
+        "renew": 49
+      },
+      "life": {
+        "price": 139,
+        "pid": 30165,
+        "updates": 49
+      }
+    },
+    "5": {
+      "year": {
+        "price": 119,
+        "pid": 30159,
+        "renew": 99
+      },
+      "life": {
+        "price": 279,
+        "pid": 30166,
+        "updates": 99
+      }
+    },
+    "100": {
+      "year": {
+        "price": 299,
+        "pid": 30160,
+        "renew": 239
+      },
+      "life": {
+        "price": 599,
+        "pid": 30167,
+        "updates": 239
+      }
+    }
+  },
+  "couponHint": {
+    "free": "CFFREE15",
+    "pro": "CFPRO30",
+    "note": "Contact Form sells CES PRO. CFFREE15 (15%) for the free build, CFPRO30 (30%) for PRO users; 1 per customer, not for CES owners."
+  }
+}

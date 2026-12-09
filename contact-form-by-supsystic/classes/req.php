@@ -5,6 +5,8 @@ class reqCfs
   protected static $_requestData;
   protected static $_requestMethod;
   protected static $_allowedHtml;
+  /** @var bool|null wp_kses() of this WordPress keeps \" inside tags (7.2+), see ksesUnslashTags() */
+  protected static $_ksesKeepsSlashes = null;
 
   public static function init()
   {
@@ -73,9 +75,33 @@ class reqCfs
         },
         $str,
       );
-      $str = wp_kses($str, $allowedHtml);
+      $str = wp_kses(self::ksesUnslashTags($str), $allowedHtml);
     }
     return $str;
+  }
+
+  /**
+   * Request data reaches here slashed (WordPress adds slashes to $_POST). Up to WordPress 7.1 wp_kses() removed the
+   * backslash before a quote inside every tag and comment (wp_kses_stripslashes()); WordPress 7.2 parses with the HTML
+   * API and keeps it, so links, pictures and classes got broken attributes. Where wp_kses() keeps it, the same is done
+   * here, on the same parts of the text; where wp_kses() still does it, the text is left as it is (same result as before).
+   */
+  public static function ksesUnslashTags($str)
+  {
+    if (!is_string($str) || strpos($str, '\\"') === false) {
+      return $str;
+    }
+    if (self::$_ksesKeepsSlashes === null) {
+      self::$_ksesKeepsSlashes = strpos(wp_kses('<a title=\"x\">', ['a' => ['title' => true]]), '\\') !== false;
+    }
+    if (!self::$_ksesKeepsSlashes) {
+      return $str;
+    }
+    // the tokens wp_kses_split() of WordPress 7.1 passed through wp_kses_stripslashes(): comments and tag-like spans
+    $res = preg_replace_callback('%(<!--.*?(-->|$))|(<[^>]*(>|$)|>)%', function ($m) {
+      return str_replace('\\"', '"', $m[0]);
+    }, $str);
+    return is_string($res) ? $res : $str;
   }
   public static function getAllowedHtml()
   {

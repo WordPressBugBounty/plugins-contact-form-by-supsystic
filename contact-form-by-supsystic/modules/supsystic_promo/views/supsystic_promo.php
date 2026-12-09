@@ -20,6 +20,9 @@ class supsystic_promoViewCfs extends viewCfs
     // Contact Form is a classic plugin now: the offer on the Overview is CES (its matrix and prices from the live page)
     frameCfs::_()->addStyle('cfs-pro-offer', $module->getModPath() . 'css/admin.pro-offer.css', [], $ver);
     frameCfs::_()->addScript('cfs-pro-offer', $module->getModPath() . 'js/admin.pro-offer.js', [], $ver, true);
+    // The price cards and the Bundle (pricing component of supsystic.com)
+    frameCfs::_()->addStyle('cfs-sup-pricing', $module->getModPath() . 'pricing-component/sup-pricing.css', [], $ver);
+    frameCfs::_()->addScript('cfs-sup-pricing', $module->getModPath() . 'pricing-component/sup-pricing.js', [], $ver, true);
     $this->assign('ces', $module->getCesState());
     $this->assign('couponHtml', $module->getCesCouponHtml('pricing'));
     $this->assign('cesOffer', parent::getContent('cesOffer'));

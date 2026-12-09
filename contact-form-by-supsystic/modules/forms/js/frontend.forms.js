@@ -369,7 +369,8 @@ cfsForm.prototype.extractFormData = function () {
   }
   return jQuery('<div />')
     .append(
-      jQuery('<div id="' + this._data.tpl.view_html_id + '" />')
+      jQuery('<div />')
+        .attr('id', this._data && this._data.tpl ? this._data.tpl.view_html_id : '')
         .append($chatBlock)
         .append($style)
     )
